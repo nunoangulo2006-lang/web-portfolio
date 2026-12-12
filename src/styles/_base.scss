@@ -73,6 +73,10 @@ a {
   border-radius: $radius-lg;
   box-shadow: $shadow-card;
   backdrop-filter: blur(12px);
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $space-6 $space-5;
+  }
 }
 
 .section-title {
@@ -146,10 +150,4 @@ a {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-@media (max-width: $breakpoint-sm) {
-  .section {
-    padding: $space-6 $space-5;
-  }
 }

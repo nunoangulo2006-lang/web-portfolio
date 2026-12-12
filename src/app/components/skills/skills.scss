@@ -37,18 +37,16 @@
       background: $color-accent;
       color: $color-accent-contrast;
     }
-  }
-}
 
-// Las etiquetas aparecen una a una cuando la sección entra en pantalla
-@media (scripting: enabled) {
-  .group li {
-    opacity: 0;
-  }
+    // Las etiquetas aparecen una a una cuando la sección entra en pantalla
+    @media (scripting: enabled) {
+      opacity: 0;
 
-  .section.is-visible .group li {
-    animation: pop-in $duration-base $ease-bounce both;
-    animation-delay: calc(300ms + var(--i) * 80ms);
+      .section.is-visible & {
+        animation: pop-in $duration-base $ease-bounce both;
+        animation-delay: calc(300ms + var(--i) * 80ms);
+      }
+    }
   }
 }
 

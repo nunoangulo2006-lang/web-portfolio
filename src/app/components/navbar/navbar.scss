@@ -13,6 +13,10 @@
   transition:
     background-color $duration-base ease,
     box-shadow $duration-base ease;
+
+  @media (max-width: $breakpoint-md) {
+    padding: 0 $space-4;
+  }
 }
 
 // Al bajar (o con el menú abierto), la barra gana fondo y sombra
@@ -27,6 +31,10 @@
   font-size: $font-size-xl;
   font-weight: $font-weight-bold;
   text-decoration: none;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-lg;
+  }
 }
 
 .brand__dot {
@@ -41,6 +49,33 @@ ul {
   list-style: none;
   margin: 0;
   padding: 0;
+
+  // Móvil: los enlaces pasan a un panel desplegable
+  @media (max-width: $breakpoint-md) {
+    position: absolute;
+    top: $nav-height;
+    left: $space-4;
+    right: $space-4;
+    flex-direction: column;
+    gap: 0;
+    padding: $space-3;
+    border-radius: $radius;
+    background: $color-surface-solid;
+    box-shadow: $shadow-card-hover;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px) scale(0.98);
+    transition:
+      opacity $duration-base $ease-out,
+      transform $duration-base $ease-out,
+      visibility $duration-base;
+
+    &.menu--open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
 }
 
 .nav-link {
@@ -66,6 +101,12 @@ ul {
     transform: scaleX(1);
     transform-origin: left;
   }
+
+  @media (max-width: $breakpoint-md) {
+    display: block;
+    padding: $space-3 $space-4;
+    font-size: $font-size-lg;
+  }
 }
 
 // --- Botón hamburguesa (tres rayas que se convierten en una X) ---------------
@@ -81,6 +122,11 @@ ul {
   border-radius: $radius-sm;
   background: transparent;
   cursor: pointer;
+
+  @media (max-width: $breakpoint-md) {
+    display: flex;
+    margin-left: auto; // empuja el botón a la derecha
+  }
 
   span {
     display: block;
@@ -117,53 +163,5 @@ ul {
 @keyframes blink {
   50% {
     opacity: 0.2;
-  }
-}
-
-// --- Móvil: los enlaces pasan a un panel desplegable --------------------------
-@media (max-width: $breakpoint-md) {
-  .navbar {
-    padding: 0 $space-4;
-  }
-
-  .brand {
-    font-size: $font-size-lg;
-  }
-
-  .menu-toggle {
-    display: flex;
-    margin-left: auto; // empuja el botón a la derecha
-  }
-
-  ul {
-    position: absolute;
-    top: $nav-height;
-    left: $space-4;
-    right: $space-4;
-    flex-direction: column;
-    gap: 0;
-    padding: $space-3;
-    border-radius: $radius;
-    background: $color-surface-solid;
-    box-shadow: $shadow-card-hover;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-12px) scale(0.98);
-    transition:
-      opacity $duration-base $ease-out,
-      transform $duration-base $ease-out,
-      visibility $duration-base;
-  }
-
-  ul.menu--open {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
-
-  .nav-link {
-    display: block;
-    padding: $space-3 $space-4;
-    font-size: $font-size-lg;
   }
 }
