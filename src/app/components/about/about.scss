@@ -1,6 +1,7 @@
 @use 'variables' as *;
 p {
-  max-width: 65ch;
+  max-width: 100%;
   margin: 0;
   font-size: $font-size-lg;
+  white-space: pre-line;
 }

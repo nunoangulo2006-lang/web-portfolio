@@ -4,13 +4,17 @@
   <div class="blob blob--three" aria-hidden="true"></div>
 
   <div class="hero__content">
-    <p class="eyebrow">Portfolio · {{ profile.location }}</p>
+    <p class="eyebrow">{{ profile.location }}</p>
     <h1>
       <span class="greeting">Hola, soy</span>
       <span class="name">
         <span class="visually-hidden">{{ profile.name }}</span>
         @for (letter of letters; track $index) {
+          @if (letter != " ") {
           <span class="letter" aria-hidden="true" [style.--i]="$index">{{ letter }}</span>
+          }@else {
+          <span class="letter" aria-hidden="true" [style.--i]="$index">&nbsp;</span>
+          }
         }
       </span>
     </h1>

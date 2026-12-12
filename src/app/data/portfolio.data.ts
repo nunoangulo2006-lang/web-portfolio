@@ -2,14 +2,16 @@
 import { Profile, Project, SkillGroup } from '../models/portfolio.models';
 
 export const PROFILE: Profile = {
-  name: 'Nuno',
-  role: 'Desarrollador/a Frontend',
-  location: 'Ciudad, País',
-  bio: 'Escribe aquí una breve presentación: qué haces, qué te apasiona y qué buscas.',
-  email: 'tu-email@ejemplo.com',
+  name: 'Nuno Angulo',
+  role: 'Desarrollador de Software y estudiante de master de fp de IA y Big Data en la Camara de Comercio de Madrid',
+  location: 'Madrid, España',
+  bio: `Apasionado por la programación y la informática, con graninterés en seguir aprendiendo y desarrollando nuevas habilidades.
+  Me adapto con facilidad a nuevos retos,disfruto aprendiendo tecnologías y lenguajes deprogramación, y destaco por mi capacidad para trabajaren equipo, colaborar con mis compañeros y aportarsoluciones de forma proactiva. 
+  Busco una oportunidad paraadquirir experiencia profesional y seguir creciendo en elsector tecnológico.`,
+  email: 'nunoangulo2006@gmail.com',
   socials: [
-    { label: 'GitHub', url: 'https://github.com/tu-usuario' },
-    { label: 'LinkedIn', url: 'https://linkedin.com/in/tu-usuario' },
+    { label: 'GitHub', url: 'https://github.com/nunoangulo2006-lang' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nuno-angulo-b267b2339/' },
   ],
 };
 
@@ -18,13 +20,29 @@ export const PROJECTS: Project[] = [
     slug: 'auto-clicker',
     title: 'Auto Clicker',
     summary: 'Descripción breve de qué hace el auto clicker, cómo funciona y qué aprendiste al hacerlo.',
-    tags: ['Lenguaje', 'Herramientas'], // TODO: sustituir por las tecnologías reales
-    repoUrl: 'https://github.com/tu-usuario/auto-clicker', // TODO: enlace real al repositorio
+    tags: ['Python','Tkinter'], 
+    repoUrl: 'https://github.com/nunoangulo2006-lang/autoclicker', 
+  },
+  {
+    slug: 'web-portfolio',
+    title: 'WPortfolio',
+    summary: 'Web en la que enseño mi portfolio',
+    tags: ['Scss','html','TypeScript','Angular','npm'], 
+    repoUrl: 'https://github.com/nunoangulo2006-lang/web-portfolio', 
   },
 ];
 
 export const SKILLS: SkillGroup[] = [
-  { category: 'Frontend', items: ['Angular', 'TypeScript', 'HTML', 'SCSS'] },
-  { category: 'Herramientas', items: ['Git', 'npm', 'Vitest'] },
+  {
+    category: 'Lenguajes de programación',
+    items: ['Java', 'SQL', 'Python', 'HTML', 'CSS', 'XML', 'TypeScript', 'SCSS'],
+  },
+  { category: 'Frameworks', items: ['Angular', 'LangChain'] },
+  { category: 'Desarrollo móvil', items: ['Android (Java)'] },
+  { category: 'Bases de datos', items: ['MySQL', 'MongoDB'] },
+  {
+    category: 'Herramientas y entornos',
+    items: ['IntelliJ IDEA', 'Maven', 'Git', 'Visual Studio Code', 'Docker', 'n8n', 'npm', 'Vitest'],
+  },
   { category: 'Otros', items: ['Diseño responsive', 'Accesibilidad'] },
 ];
