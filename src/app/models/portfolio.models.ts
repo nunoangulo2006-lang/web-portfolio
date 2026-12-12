@@ -9,6 +9,8 @@ export interface Profile {
   location: string;
   bio: string;
   email: string;
+  /** Teléfono tal como se muestra en la web, p. ej. '653 846 776'. */
+  phone: string;
   socials: SocialLink[];
 }
 

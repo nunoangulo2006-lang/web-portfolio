@@ -9,6 +9,7 @@ export const PROFILE: Profile = {
   Me adapto con facilidad a nuevos retos,disfruto aprendiendo tecnologías y lenguajes deprogramación, y destaco por mi capacidad para trabajaren equipo, colaborar con mis compañeros y aportarsoluciones de forma proactiva. 
   Busco una oportunidad paraadquirir experiencia profesional y seguir creciendo en elsector tecnológico.`,
   email: 'nunoangulo2006@gmail.com',
+  phone: '+34 653 846 776',
   socials: [
     { label: 'GitHub', url: 'https://github.com/nunoangulo2006-lang' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nuno-angulo-b267b2339/' },

@@ -1,5 +1,12 @@
 <section class="section contact" id="contact" appReveal>
   <h2 class="section-title">Contacto</h2>
   <p>¿Tienes una idea o una oferta? Escríbeme y hablamos.</p>
-  <a class="btn btn--primary cta" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+  <div class="actions">
+    <a class="btn btn--primary cta" [href]="'mailto:' + profile.email">
+      <span class="label">Correo:</span> {{ profile.email }}
+    </a>
+    <a class="btn btn--ghost" [href]="phoneHref">
+      <span class="label">Teléfono:</span> {{ profile.phone }}
+    </a>
+  </div>
 </section>

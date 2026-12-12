@@ -9,6 +9,19 @@ p {
   font-size: $font-size-lg;
 }
 
+// Email y teléfono, uno al lado del otro (se apilan si no caben)
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-4;
+}
+
+// "Correo:" y "Teléfono:" en peso normal para que destaque el dato
+.label {
+  font-weight: $font-weight-regular;
+}
+
 // Botón con un anillo que "late" para llamar la atención
 .cta {
   position: relative;

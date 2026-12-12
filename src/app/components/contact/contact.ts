@@ -10,4 +10,6 @@ import { Reveal } from '../../shared/reveal';
 })
 export class Contact {
   protected readonly profile = PROFILE;
+  // Enlace para llamar: quita los espacios y añade el prefijo de España
+  protected readonly phoneHref = 'tel:+34' + PROFILE.phone.replace(/\s/g, '');
 }
