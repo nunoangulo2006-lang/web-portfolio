@@ -1,0 +1,8 @@
+<footer class="footer">
+  <p>© {{ year }} {{ profile.name }}</p>
+  <ul>
+    @for (social of profile.socials; track social.url) {
+      <li><a [href]="social.url" target="_blank" rel="noopener">{{ social.label }}</a></li>
+    }
+  </ul>
+</footer>
