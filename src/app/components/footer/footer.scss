@@ -1,13 +1,15 @@
+@use 'variables' as *;
+
 .footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-top: var(--space-8);
-  padding: var(--space-6) var(--space-5);
-  background: var(--color-surface-dark);
-  color: var(--color-text-inverse);
+  gap: $space-4;
+  margin-top: $space-8;
+  padding: $space-6 $space-5;
+  background: $color-surface-dark;
+  color: $color-text-inverse;
 
   p {
     margin: 0;
@@ -15,7 +17,7 @@
 
   ul {
     display: flex;
-    gap: var(--space-4);
+    gap: $space-4;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -23,10 +25,10 @@
 
   a {
     text-decoration: none;
-    transition: color var(--duration-fast) ease;
+    transition: color $duration-fast ease;
 
     &:hover {
-      color: var(--color-highlight);
+      color: $color-highlight;
     }
   }
 }

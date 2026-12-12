@@ -1,41 +1,43 @@
+@use 'variables' as *;
+
 .navbar {
   position: sticky;
   top: 0;
   z-index: 10;
-  height: var(--nav-height);
+  height: $nav-height;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 var(--space-5);
-  animation: slide-down var(--duration-slow) var(--ease-out) both;
+  padding: 0 $space-5;
+  animation: slide-down $duration-slow $ease-out both;
   transition:
-    background-color var(--duration-base) ease,
-    box-shadow var(--duration-base) ease;
+    background-color $duration-base ease,
+    box-shadow $duration-base ease;
 }
 
 // Al bajar (o con el menú abierto), la barra gana fondo y sombra
 .navbar--scrolled {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  background: $color-surface;
+  box-shadow: $shadow-card;
   backdrop-filter: blur(12px);
 }
 
 .brand {
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
+  font-family: $font-display;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
   text-decoration: none;
 }
 
 .brand__dot {
-  color: var(--color-accent);
+  color: $color-accent;
   display: inline-block;
   animation: blink 2s ease-in-out infinite;
 }
 
 ul {
   display: flex;
-  gap: var(--space-5);
+  gap: $space-5;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -43,7 +45,7 @@ ul {
 
 .nav-link {
   position: relative;
-  font-weight: var(--font-weight-medium);
+  font-weight: $font-weight-medium;
   text-decoration: none;
 
   // Subrayado animado al pasar el ratón
@@ -51,13 +53,13 @@ ul {
     content: '';
     position: absolute;
     left: 0;
-    bottom: calc(-1 * var(--space-1));
+    bottom: calc(-1 * $space-1);
     width: 100%;
     height: 2px;
-    background: var(--color-accent);
+    background: $color-accent;
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform var(--duration-base) var(--ease-out);
+    transition: transform $duration-base $ease-out;
   }
 
   &:hover::after {
@@ -74,20 +76,20 @@ ul {
   gap: 5px;
   width: 44px;
   height: 44px;
-  padding: var(--space-2);
+  padding: $space-2;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: $radius-sm;
   background: transparent;
   cursor: pointer;
 
   span {
     display: block;
     height: 3px;
-    border-radius: var(--radius-pill);
-    background: var(--color-text);
+    border-radius: $radius-pill;
+    background: $color-text;
     transition:
-      transform var(--duration-base) var(--ease-out),
-      opacity var(--duration-fast) ease;
+      transform $duration-base $ease-out,
+      opacity $duration-fast ease;
   }
 }
 
@@ -119,13 +121,13 @@ ul {
 }
 
 // --- Móvil: los enlaces pasan a un panel desplegable --------------------------
-@media (max-width: 700px) {
+@media (max-width: $breakpoint-md) {
   .navbar {
-    padding: 0 var(--space-4);
+    padding: 0 $space-4;
   }
 
   .brand {
-    font-size: var(--font-size-lg);
+    font-size: $font-size-lg;
   }
 
   .menu-toggle {
@@ -135,22 +137,22 @@ ul {
 
   ul {
     position: absolute;
-    top: var(--nav-height);
-    left: var(--space-4);
-    right: var(--space-4);
+    top: $nav-height;
+    left: $space-4;
+    right: $space-4;
     flex-direction: column;
     gap: 0;
-    padding: var(--space-3);
-    border-radius: var(--radius);
-    background: var(--color-surface-solid);
-    box-shadow: var(--shadow-card-hover);
+    padding: $space-3;
+    border-radius: $radius;
+    background: $color-surface-solid;
+    box-shadow: $shadow-card-hover;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-12px) scale(0.98);
     transition:
-      opacity var(--duration-base) var(--ease-out),
-      transform var(--duration-base) var(--ease-out),
-      visibility var(--duration-base);
+      opacity $duration-base $ease-out,
+      transform $duration-base $ease-out,
+      visibility $duration-base;
   }
 
   ul.menu--open {
@@ -161,7 +163,7 @@ ul {
 
   .nav-link {
     display: block;
-    padding: var(--space-3) var(--space-4);
-    font-size: var(--font-size-lg);
+    padding: $space-3 $space-4;
+    font-size: $font-size-lg;
   }
 }

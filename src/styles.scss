@@ -1,5 +1,5 @@
-// Punto de entrada de los estilos globales. El orden importa:
-// 1. tokens (variables)  2. base (reset y clases comunes)  3. animaciones
-@use 'styles/tokens';
+// Punto de entrada de los estilos globales.
+// Las variables ($color-accent, $space-4...) viven en styles/_variables.scss y cada
+// archivo que las necesita las importa con: @use 'variables' as *;
 @use 'styles/base';
 @use 'styles/animations';

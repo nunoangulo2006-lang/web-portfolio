@@ -19,13 +19,13 @@ src/app/
     └── footer/   Copyright y redes
 ```
 
-Colores y tipografía en `src/styles/_tokens.scss` (ver "Guía del portfolio.docx", en la carpeta de arriba).
+Colores y tipografía en `src/styles/_variables.scss` (ver "Guía del portfolio.pdf", en la carpeta de arriba).
 
 ## Fases
 
 1. **Contenido (ahora)**: rellenar `data/portfolio.data.ts` con tus datos reales y tus proyectos.
    Decidir idioma (la web está en español; `index.html` tiene `lang="en"`).
-2. **Diseño**: elegir paleta, tipografía y modo claro/oscuro. Cambiar solo los tokens de `styles.scss`.
+2. **Diseño**: elegir paleta, tipografía y modo claro/oscuro. Cambiar solo las variables de `src/styles/_variables.scss`.
 3. **Proyectos con detalle**: añadir la ruta `proyectos/:slug` con una página por proyecto
    (capturas, stack, decisiones técnicas). Ya está preparada la ruta en `app.routes.ts`.
 4. **Pulido**: accesibilidad (contraste, foco visible, navegación por teclado), responsive,

@@ -1,16 +1,18 @@
+@use 'variables' as *;
+
 .hero {
   position: relative;
-  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100vh - $nav-height);
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding: var(--space-7) var(--space-5);
+  padding: $space-7 $space-5;
 }
 
 .hero__content {
   position: relative;
   z-index: 1;
-  width: min(var(--max-width), 100%);
+  width: min($max-width, 100%);
   margin: 0 auto;
 }
 
@@ -24,59 +26,59 @@ h1 {
 .greeting,
 .role,
 .actions {
-  animation: fade-up var(--duration-slow) var(--ease-out) both;
+  animation: fade-up $duration-slow $ease-out both;
 }
 
 .eyebrow {
-  margin: 0 0 var(--space-4);
-  font-weight: var(--font-weight-medium);
+  margin: 0 0 $space-4;
+  font-weight: $font-weight-medium;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-text);
+  color: $color-text;
   animation-delay: 100ms;
 }
 
 .greeting {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-medium);
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
   animation-delay: 200ms;
 }
 
 // --- Nombre: cada letra entra con un rebote y se mueve al pasar el ratón -----
 .name {
   display: flex;
-  font-size: var(--font-size-hero);
-  font-weight: var(--font-weight-bold);
+  font-size: $font-size-hero;
+  font-weight: $font-weight-bold;
   letter-spacing: -0.04em;
 }
 
 .letter {
   display: inline-block;
-  animation: letter-rise var(--duration-slow) var(--ease-bounce) both;
+  animation: letter-rise $duration-slow $ease-bounce both;
   animation-delay: calc(400ms + var(--i) * 90ms);
   transition:
-    transform var(--duration-fast) var(--ease-bounce),
-    color var(--duration-fast) ease;
+    transform $duration-fast $ease-bounce,
+    color $duration-fast ease;
 
   &:hover {
     transform: translateY(-12px) rotate(-6deg);
-    color: var(--color-accent);
+    color: $color-accent;
   }
 }
 
 .role {
-  margin: var(--space-4) 0 0;
-  font-size: var(--font-size-xl);
-  color: var(--color-accent);
-  font-weight: var(--font-weight-bold);
+  margin: $space-4 0 0;
+  font-size: $font-size-xl;
+  color: $color-accent;
+  font-weight: $font-weight-bold;
   animation-delay: 900ms;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-top: var(--space-6);
+  gap: $space-4;
+  margin-top: $space-6;
   animation-delay: 1100ms;
 }
 
@@ -93,7 +95,7 @@ h1 {
   height: 340px;
   top: 5%;
   right: 8%;
-  background: var(--color-blob-light);
+  background: $color-blob-light;
 }
 
 .blob--two {
@@ -101,7 +103,7 @@ h1 {
   height: 260px;
   bottom: 10%;
   right: 30%;
-  background: var(--color-blob-warm);
+  background: $color-blob-warm;
   animation-duration: 16s;
   animation-delay: -4s;
 }
@@ -111,7 +113,7 @@ h1 {
   height: 180px;
   top: 20%;
   left: -40px;
-  background: var(--color-blob-warm);
+  background: $color-blob-warm;
   animation-duration: 10s;
   animation-delay: -2s;
 }
@@ -120,24 +122,24 @@ h1 {
 .scroll-hint {
   position: absolute;
   left: 50%;
-  bottom: var(--space-5);
+  bottom: $space-5;
   width: 28px;
   height: 46px;
   margin-left: -14px;
-  border: 2px solid var(--color-text);
-  border-radius: var(--radius-pill);
-  animation: fade-up var(--duration-slow) var(--ease-out) 1400ms both;
+  border: 2px solid $color-text;
+  border-radius: $radius-pill;
+  animation: fade-up $duration-slow $ease-out 1400ms both;
 }
 
 .scroll-hint__dot {
   position: absolute;
-  top: var(--space-2);
+  top: $space-2;
   left: 50%;
   width: 6px;
   height: 6px;
   margin-left: -3px;
   border-radius: 50%;
-  background: var(--color-text);
+  background: $color-text;
   animation: scroll-dot 1.6s ease-in-out infinite;
 }
 

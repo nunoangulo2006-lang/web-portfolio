@@ -1,10 +1,12 @@
+@use 'variables' as *;
+
 .contact {
   text-align: center;
 }
 
 p {
-  margin: 0 0 var(--space-6);
-  font-size: var(--font-size-lg);
+  margin: 0 0 $space-6;
+  font-size: $font-size-lg;
 }
 
 // Botón con un anillo que "late" para llamar la atención
@@ -16,8 +18,8 @@ p {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    border: 2px solid var(--color-accent);
-    animation: pulse-ring 2.2s var(--ease-out) infinite;
+    border: 2px solid $color-accent;
+    animation: pulse-ring 2.2s $ease-out infinite;
   }
 }
 

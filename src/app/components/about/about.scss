@@ -1,5 +1,6 @@
+@use 'variables' as *;
 p {
   max-width: 65ch;
   margin: 0;
-  font-size: var(--font-size-lg);
+  font-size: $font-size-lg;
 }

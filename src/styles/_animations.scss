@@ -6,6 +6,8 @@
 // Las animaciones propias de un componente están en el .scss de ese componente.
 // =============================================================================
 
+@use 'variables' as *;
+
 // Movimiento de la luz que flota sobre el fondo (ver body::after en _base.scss)
 @keyframes light-drift {
   from {
@@ -22,8 +24,8 @@
     opacity: 0;
     transform: translateY(40px) scale(0.98);
     transition:
-      opacity var(--duration-slow) var(--ease-out),
-      transform var(--duration-slow) var(--ease-out);
+      opacity $duration-slow $ease-out,
+      transform $duration-slow $ease-out;
     transition-delay: var(--reveal-delay, 0ms);
   }
 

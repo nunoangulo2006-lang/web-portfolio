@@ -1,7 +1,9 @@
 // =============================================================================
 // ESTILOS BASE: reset, fondo degradado, tipografía y clases reutilizables.
-// Solo usa tokens de _tokens.scss (nada de hexadecimales aquí).
+// Solo usa variables de _variables.scss (nada de hexadecimales aquí).
 // =============================================================================
+
+@use 'variables' as *;
 
 *,
 *::before,
@@ -11,16 +13,16 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-height);
+  scroll-padding-top: $nav-height;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-base);
-  color: var(--color-text);
+  font-family: $font-body;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $color-text;
 }
 
 // Fondo degradado amarillo (arriba) -> rojo (abajo), fijo mientras haces scroll
@@ -29,7 +31,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: var(--gradient-page);
+  background: $gradient-page;
 }
 
 // Luz suave que se desplaza lentamente sobre el degradado y le da vida
@@ -38,17 +40,17 @@ body::after {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(circle, var(--color-light-glow), transparent 60%) no-repeat;
+  background: radial-gradient(circle, $color-light-glow, transparent 60%) no-repeat;
   background-size: 120vmax 120vmax;
-  animation: light-drift var(--duration-background) ease-in-out infinite alternate;
+  animation: light-drift $duration-background ease-in-out infinite alternate;
   pointer-events: none;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
-  line-height: var(--line-height-tight);
+  font-family: $font-display;
+  line-height: $line-height-tight;
 }
 
 a {
@@ -56,40 +58,40 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid $color-accent;
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
+  border-radius: $radius-sm;
 }
 
 // --- Secciones como paneles de cristal ---------------------------------------
 .section {
-  width: min(var(--max-width), calc(100% - 2 * var(--space-4)));
-  margin: var(--space-7) auto;
-  padding: var(--space-7) var(--space-6);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  width: min($max-width, calc(100% - 2 * $space-4));
+  margin: $space-7 auto;
+  padding: $space-7 $space-6;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
   backdrop-filter: blur(12px);
 }
 
 .section-title {
   position: relative;
   display: inline-block;
-  margin: 0 0 var(--space-6);
-  font-size: var(--font-size-2xl);
+  margin: 0 0 $space-6;
+  font-size: $font-size-2xl;
 
   // Subrayado que se dibuja cuando la sección entra en pantalla
   &::after {
     content: '';
     position: absolute;
     left: 0;
-    bottom: calc(-1 * var(--space-2));
+    bottom: calc(-1 * $space-2);
     width: 0;
     height: 4px;
-    border-radius: var(--radius-pill);
-    background: var(--color-accent);
-    transition: width var(--duration-slow) var(--ease-out) var(--duration-base);
+    border-radius: $radius-pill;
+    background: $color-accent;
+    transition: width $duration-slow $ease-out $duration-base;
   }
 }
 
@@ -102,19 +104,19 @@ a {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-pill);
-  font-weight: var(--font-weight-bold);
+  gap: $space-2;
+  padding: $space-3 $space-5;
+  border-radius: $radius-pill;
+  font-weight: $font-weight-bold;
   text-decoration: none;
   transition:
-    transform var(--duration-fast) var(--ease-bounce),
-    box-shadow var(--duration-fast) ease,
-    background-color var(--duration-fast) ease;
+    transform $duration-fast $ease-bounce,
+    box-shadow $duration-fast ease,
+    background-color $duration-fast ease;
 
   &:hover {
     transform: translateY(-3px) scale(1.03);
-    box-shadow: var(--shadow-card-hover);
+    box-shadow: $shadow-card-hover;
   }
 
   &:active {
@@ -123,14 +125,14 @@ a {
 }
 
 .btn--primary {
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
+  background: $color-accent;
+  color: $color-accent-contrast;
 }
 
 .btn--ghost {
-  background: var(--color-surface);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
+  background: $color-surface;
+  color: $color-text;
+  border: 1px solid $color-border;
 }
 
 // Texto solo para lectores de pantalla
@@ -146,8 +148,8 @@ a {
   border: 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: $breakpoint-sm) {
   .section {
-    padding: var(--space-6) var(--space-5);
+    padding: $space-6 $space-5;
   }
 }
