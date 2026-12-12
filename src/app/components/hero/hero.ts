@@ -9,4 +9,6 @@ import { PROFILE } from '../../data/portfolio.data';
 })
 export class Hero {
   protected readonly profile = PROFILE;
+  // El nombre se separa en letras para animarlas una a una
+  protected readonly letters = [...PROFILE.name];
 }

@@ -2,39 +2,166 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  height: var(--nav-height);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.5rem;
-  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
-  backdrop-filter: blur(8px);
+  padding: 0 var(--space-5);
+  animation: slide-down var(--duration-slow) var(--ease-out) both;
+  transition:
+    background-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease;
+}
 
-  .brand {
-    font-weight: 700;
-    text-decoration: none;
+// Al bajar (o con el menú abierto), la barra gana fondo y sombra
+.navbar--scrolled {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.brand__dot {
+  color: var(--color-accent);
+  display: inline-block;
+  animation: blink 2s ease-in-out infinite;
+}
+
+ul {
+  display: flex;
+  gap: var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  position: relative;
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+
+  // Subrayado animado al pasar el ratón
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: calc(-1 * var(--space-1));
+    width: 100%;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duration-base) var(--ease-out);
   }
 
-  ul {
-    display: flex;
-    gap: 1.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  a {
-    text-decoration: none;
-    color: var(--color-muted);
-  }
-
-  a:hover {
-    color: var(--color-accent);
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 }
 
-@media (max-width: 600px) {
-  .navbar ul {
-    gap: 0.75rem;
-    font-size: 0.875rem;
+// --- Botón hamburguesa (tres rayas que se convierten en una X) ---------------
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+
+  span {
+    display: block;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--color-text);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      opacity var(--duration-fast) ease;
+  }
+}
+
+.menu-toggle--open span {
+  &:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  &:nth-child(2) {
+    opacity: 0;
+  }
+
+  &:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+// --- Móvil: los enlaces pasan a un panel desplegable --------------------------
+@media (max-width: 700px) {
+  .navbar {
+    padding: 0 var(--space-4);
+  }
+
+  .brand {
+    font-size: var(--font-size-lg);
+  }
+
+  .menu-toggle {
+    display: flex;
+    margin-left: auto; // empuja el botón a la derecha
+  }
+
+  ul {
+    position: absolute;
+    top: var(--nav-height);
+    left: var(--space-4);
+    right: var(--space-4);
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background: var(--color-surface-solid);
+    box-shadow: var(--shadow-card-hover);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px) scale(0.98);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out),
+      visibility var(--duration-base);
+  }
+
+  ul.menu--open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-link {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-lg);
   }
 }

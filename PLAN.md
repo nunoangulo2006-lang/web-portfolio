@@ -19,7 +19,7 @@ src/app/
     └── footer/   Copyright y redes
 ```
 
-Estilos globales y tokens de color/tipografía en `src/styles.scss`.
+Colores y tipografía en `src/styles/_tokens.scss` (ver "Guía del portfolio.docx", en la carpeta de arriba).
 
 ## Fases
 

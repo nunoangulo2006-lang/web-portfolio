@@ -1,8 +1,8 @@
-<section class="section" id="projects">
+<section class="section" id="projects" appReveal>
   <h2 class="section-title">Proyectos</h2>
   <div class="grid">
-    @for (project of projects; track project.slug) {
-      <article class="card">
+    @for (project of projects; track project.slug; let i = $index) {
+      <article class="card" appReveal [appRevealDelay]="200 + i * 150">
         <h3>{{ project.title }}</h3>
         <p>{{ project.summary }}</p>
         <ul class="tags">
@@ -12,10 +12,10 @@
         </ul>
         <div class="links">
           @if (project.repoUrl) {
-            <a [href]="project.repoUrl" target="_blank" rel="noopener">Código</a>
+            <a [href]="project.repoUrl" target="_blank" rel="noopener">Código →</a>
           }
           @if (project.liveUrl) {
-            <a [href]="project.liveUrl" target="_blank" rel="noopener">Demo</a>
+            <a [href]="project.liveUrl" target="_blank" rel="noopener">Demo →</a>
           }
         </div>
       </article>

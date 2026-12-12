@@ -1,3 +1,33 @@
-a {
-  color: var(--color-accent);
+.contact {
+  text-align: center;
+}
+
+p {
+  margin: 0 0 var(--space-6);
+  font-size: var(--font-size-lg);
+}
+
+// Botón con un anillo que "late" para llamar la atención
+.cta {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--color-accent);
+    animation: pulse-ring 2.2s var(--ease-out) infinite;
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25, 1.6);
+  }
 }

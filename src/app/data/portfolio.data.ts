@@ -2,7 +2,7 @@
 import { Profile, Project, SkillGroup } from '../models/portfolio.models';
 
 export const PROFILE: Profile = {
-  name: 'Tu Nombre',
+  name: 'Nuno',
   role: 'Desarrollador/a Frontend',
   location: 'Ciudad, País',
   bio: 'Escribe aquí una breve presentación: qué haces, qué te apasiona y qué buscas.',

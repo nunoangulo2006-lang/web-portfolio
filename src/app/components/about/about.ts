@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { PROFILE } from '../../data/portfolio.data';
+import { Reveal } from '../../shared/reveal';
 
 @Component({
-  imports: [],
+  imports: [Reveal],
   selector: 'app-about',
   styleUrl: './about.scss',
   templateUrl: './about.html',

@@ -1,0 +1,52 @@
+// =============================================================================
+// ANIMACIONES GLOBALES
+// - Movimiento del fondo
+// - Aparición al hacer scroll (clase .reveal, la añade la directiva appReveal)
+// - Respeto a "reducir movimiento" del sistema operativo
+// Las animaciones propias de un componente están en el .scss de ese componente.
+// =============================================================================
+
+// Movimiento de la luz que flota sobre el fondo (ver body::after en _base.scss)
+@keyframes light-drift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+// Solo se oculta si el navegador ejecuta JavaScript: sin JS el contenido se ve igual.
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Si la persona tiene activado "reducir movimiento", se desactivan las animaciones.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
