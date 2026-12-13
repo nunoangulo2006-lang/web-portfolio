@@ -31,7 +31,7 @@ jobs:
 
       # Para que al recargar una ruta de Angular no salga un error 404
       - run: |
-          DIR=dist/NOMBRE-PROYECTO/browser
+          DIR=dist/portfolio/browser
           [ -d "$DIR" ] || DIR=dist/portfolio
           cp "$DIR/index.html" "$DIR/404.html"
           echo "OUT=$DIR" >> $GITHUB_ENV
