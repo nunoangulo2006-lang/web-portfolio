@@ -5,9 +5,9 @@ export const PROFILE: Profile = {
   name: 'Nuno Angulo',
   role: 'Desarrollador de Software y estudiante de master de fp de IA y Big Data en la Camara de Comercio de Madrid',
   location: 'Madrid, España',
-  bio: `Apasionado por la programación y la informática, con graninterés en seguir aprendiendo y desarrollando nuevas habilidades.
-  Me adapto con facilidad a nuevos retos,disfruto aprendiendo tecnologías y lenguajes deprogramación, y destaco por mi capacidad para trabajaren equipo, colaborar con mis compañeros y aportarsoluciones de forma proactiva. 
-  Busco una oportunidad paraadquirir experiencia profesional y seguir creciendo en elsector tecnológico.`,
+  bio: `Apasionado por la programación y la informática, con gran interés en seguir aprendiendo y desarrollando nuevas habilidades.
+  Me adapto con facilidad a nuevos retos,disfruto aprendiendo tecnologías y lenguajes de programación, y destaco por mi capacidad para trabajaren equipo, colaborar con mis compañeros y aportarsoluciones de forma proactiva. 
+  Busco una oportunidad para adquirir experiencia profesional y seguir creciendo en el sector tecnológico.`,
   email: 'nunoangulo2006@gmail.com',
   phone: '+34 653 846 776',
   socials: [
