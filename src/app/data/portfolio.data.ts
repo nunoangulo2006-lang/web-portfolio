@@ -20,7 +20,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'auto-clicker',
     title: 'Auto Clicker',
-    summary: 'Descripción breve de qué hace el auto clicker, cómo funciona y qué aprendiste al hacerlo.',
+    summary: 'Autoclicker para videojuegos de clicks como minecraft o roblox',
     tags: ['Python','Tkinter'], 
     repoUrl: 'https://github.com/nunoangulo2006-lang/autoclicker', 
   },
